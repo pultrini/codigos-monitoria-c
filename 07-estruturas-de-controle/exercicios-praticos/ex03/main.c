@@ -1,9 +1,16 @@
+/*
+ * Programa: Menu interativo
+ * Exibe um menu com opções A, B e Sair.
+ * Permite seleção repetida até que o usuário escolha Sair.
+ * Demonstra do-while com condicional if/else e break.
+ */
 #include <stdio.h>
 
 int main() {
 
     int opcao;
 
+    // do-while: exibe o menu ao menos uma vez
     do
     {
         printf("====== Menu ======\n");
@@ -17,6 +24,7 @@ int main() {
 
         printf("==================\n");
         
+        // Executa a ação de acordo com a opção escolhida
         if (opcao == 1)
         {
             printf("Opção A!\n");
@@ -25,10 +33,10 @@ int main() {
             printf("Opção B!\n");
         } else
         {
-            break;
+            break;  // Sair (ou opção inválida) encerra o laço
         }
 
-    } while (opcao != 3);
+    } while (opcao != 3);  // Condição de repetição (redundante com break)
 
     return 0;
 }

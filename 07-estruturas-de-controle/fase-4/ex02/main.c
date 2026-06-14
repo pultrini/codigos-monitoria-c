@@ -1,3 +1,10 @@
+/*
+ * Programa: Quiz de Lógica e Programação
+ * Apresenta 3 perguntas de múltipla escolha sobre programação.
+ * Utiliza for para iterar as perguntas, switch para selecionar
+ * a pergunta atual e if/else para calcular a pontuação final
+ * com classificação do resultado.
+ */
 #include <stdio.h>
 
 int main() {
@@ -10,10 +17,12 @@ int main() {
     printf("Vamos começar!\n");
     printf("=============================================\n");
 
+    // Laço for que percorre as 3 perguntas
     for (int i = 0; i < 3; i++)
     {
         printf("Pergunta %d/3\n", i + 1);
         
+        // switch seleciona qual pergunta exibir baseado no índice i
         switch (i)
         {
         case 0:
@@ -57,6 +66,7 @@ int main() {
 
     }
     
+    // Classifica o jogador conforme a pontuação
     if (pontuacao == 0)
     {
         printf("Iniciante. Sugerimos revisar os fundamentos.\n");

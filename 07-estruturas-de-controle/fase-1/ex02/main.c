@@ -1,20 +1,25 @@
+/*
+ * Programa: Classificação de número
+ * Lê um número inteiro e determina se é par ou ímpar,
+ * e também se é positivo, negativo ou zero.
+ * Demonstra if/else aninhados.
+ */
 #include <stdio.h>
 
 int main() {
-    // Declaração de variáveis
     int numero;
-    
-    // Interação com o usuário
+
     printf("==========================\n");
     printf("Digite um número (ex: 15): ");
     scanf("%d", &numero);
 
-    // Verificações (estrutura de controle)
-    if (numero % 2 == 0) // Par
+    // Decide entre par e ímpar pelo resto da divisão por 2
+    if (numero % 2 == 0)
     {
         printf("==========================\n");
         printf("%d é par.\n", numero);
 
+        // Aninhamento: dentro do bloco par, verifica sinal
         if (numero > 0)
         {
             printf("%d é positivo.\n", numero);
@@ -26,11 +31,12 @@ int main() {
             printf("%d é zero.\n", numero);
         }
 
-    } else { // Ímpar
+    } else {
         
         printf("==========================\n");
         printf("%d é ímpar.\n", numero);
 
+        // Aninhamento: dentro do bloco ímpar, verifica sinal
         if (numero > 0)
         {
             printf("%d é positivo.\n", numero);
@@ -43,7 +49,6 @@ int main() {
         }
 
     }
-    
 
     return 0;
 }
