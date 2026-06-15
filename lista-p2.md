@@ -127,4 +127,49 @@ Uma observação interessante é que ao passar um array para uma função em C, 
 
 ### Questão 8
 
-R: 
+R: O erro é que a função `modificar` recebe um ponteiro para `valor` e altera diretamente o conteúdo do endereço apontado. Como o objetivo é não alterar a variável original e apenas mostrar seu valor, a função deve receber o valor por cópia (passagem por valor), e não um ponteiro. Assim, o trecho reescrito fica o seguinte:
+
+```C
+void modificar(int p) {
+    p = 99; // Altera apenas a cópia local
+}
+
+// Código principal (main)
+int valor = 10;
+modificar(valor);
+printf("%d", valor); // Imprime 10
+```
+
+### Questão 9
+
+R: Para a solução desse problema, podemos pensar em uma estratégia usando dois ponteiros:
+
+```plaintext
+"C  A  S  A  \0"
+  ↑           ↑
+início        fim   → troca → avança ambos → para quando se cruzam
+
+```
+
+Essa técnica usa um ponteiro no início e outro no fim da string. A cada iteração eles trocam os caracteres apontados e se aproximam até se cruzarem, sem alocar nenhum byte extra.
+
+Uma forma de implementar essa função é a seguinte:
+
+```C
+void reverterString(char *str) {
+    if (str == NULL || *str == '\0') // string nula ou vazia
+        return;
+
+    char *inicio = str; // aponta para o 1º caractere
+    char *fim = str + strlen(str) - 1; // aponta para o úçtimo (antes do \0)
+
+    while (inicio < fim) {
+        char temp = *inicio;
+        *inicio = *fim;
+        *fim = temp;
+
+        inicio++;   // avança da esquerda para direita
+        fim--;      // avança da direita pra esquerda
+    }
+}
+```
